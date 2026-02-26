@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #1a1b26;
+  --surface-elevated: #24283b;
+  --surface-muted: #16161e;
+  --accent: #7aa2f7;
+  --ink: #c0caf5;
+  --ink-muted: #a9b1d6;
+  --ink-dim: #787c99;
+}
+
+body {
+  @apply bg-surface-muted text-ink antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Monkeytype-style focus ring */
+input:focus,
+textarea:focus,
+button:focus-visible {
+  @apply outline-none ring-2 ring-accent/50 ring-offset-2 ring-offset-surface-muted;
+}
+
+/* Smooth tab transitions */
+[role="tabpanel"] {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
